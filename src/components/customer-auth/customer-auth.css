@@ -1,0 +1,91 @@
+/* ===== Auth Container ===== */
+.auth-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px 25px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Headings ===== */
+.auth-container h2 {
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+/* ===== Inputs ===== */
+.auth-container input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.auth-container input:focus {
+  border-color: #1abc9c;
+}
+
+/* ===== Buttons ===== */
+.auth-container button {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: #1abc9c;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.auth-container button:hover {
+  background-color: #16a085;
+}
+
+/* ===== Error & Success Messages ===== */
+.auth-container .error {
+  color: #c0392b;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.auth-container .success {
+  color: #27ae60;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* ===== Toggle Link ===== */
+.auth-container .toggle-link {
+  margin-top: 15px;
+  color: #2980b9;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.auth-container .toggle-link:hover {
+  color: #1abc9c;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .auth-container {
+    margin: 40px 20px;
+    padding: 25px 20px;
+  }
+}

@@ -1,0 +1,53 @@
+.page-container {
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+  background: #f7f8fc;
+    display: flex;
+  flex-direction: column;
+}
+
+.search-bar {
+
+  margin-bottom: 10px;
+}
+
+.search-bar input {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+thead {
+  background: #faf9fe;
+  font-size: 13px;
+  color: #555;
+  text-transform: uppercase;
+}
+
+thead th {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #444;
+}
+
+tbody tr:hover {
+  background: #f3f2fd;
+}

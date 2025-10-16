@@ -1,0 +1,78 @@
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  box-sizing: border-box; /* Important */
+  min-height: 200px; /* Ensures consistent height */
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-3px);
+}
+
+.profile-image {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.profile-details h2 {
+  margin: 8px 0 4px;
+  font-size: 1.2em;
+  word-break: break-word; /* Prevent overflow */
+}
+
+.role {
+  color: #555;
+  font-size: 0.9em;
+  word-break: break-word;
+}
+
+.email {
+  color: #777;
+  font-size: 0.85em;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: auto; /* Push buttons to bottom if content grows */
+}
+
+button.update {
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.update:hover {
+  background-color: #005fa3;
+}
+
+button.delete {
+  background-color: #e81123;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.delete:hover {
+  background-color: #c50f1f;
+}

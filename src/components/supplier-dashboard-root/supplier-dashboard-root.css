@@ -1,0 +1,94 @@
+/* ===== General Dashboard Layout ===== */
+.supplier-dashboard {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7fa;
+  color: #333;
+}
+
+/* ===== Sidebar Styling ===== */
+.supplier-sidebar {
+  width: 220px;
+  background-color: #2c3e50;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding-top: 30px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.supplier-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.supplier-sidebar li {
+  padding: 15px 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+}
+
+.supplier-sidebar li:hover {
+  background-color: #34495e;
+  border-left: 4px solid #1abc9c;
+}
+
+.supplier-sidebar li.active {
+  background-color: #1abc9c;
+  color: #fff;
+  border-left: 4px solid #16a085;
+  font-weight: bold;
+}
+
+/* ===== Main Content Area ===== */
+.supplier-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  background-color: #f4f7fa;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== Scrollbar Styling ===== */
+.supplier-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.supplier-content::-webkit-scrollbar-track {
+  background: #f4f7fa;
+}
+
+.supplier-content::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .supplier-dashboard {
+    flex-direction: column;
+  }
+
+  .supplier-sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 10px 0;
+  }
+
+  .supplier-sidebar li {
+    padding: 10px 15px;
+    border-left: none;
+  }
+
+  .supplier-sidebar li.active {
+    border-bottom: 2px solid #16a085;
+    background-color: transparent;
+  }
+}

@@ -5,57 +5,533 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { User } from "./types/user";
+import { User as User1 } from "./components";
+import { Product } from "./components/place-order-modal/place-order-modal";
+export { User } from "./types/user";
+export { User as User1 } from "./components";
+export { Product } from "./components/place-order-modal/place-order-modal";
 export namespace Components {
-    interface MyComponent {
+    interface AdminDashboard {
+    }
+    interface AppFooter {
+    }
+    interface AppHeader {
+    }
+    interface AppRoot {
+    }
+    interface AppSidebar {
+    }
+    interface CreateUserForm {
         /**
-          * The first name
+          * @default 'MANAGER'
          */
-        "first": string;
+        "role": string;
+        "user"?: User;
+    }
+    interface CreateUserFormEmp {
+        "user"?: User1;
+    }
+    interface CustomerAuth {
+    }
+    interface CustomerDashboard {
+    }
+    interface DeliveryList {
+    }
+    interface DeliveryManagement {
+    }
+    interface DeliveryOrders {
+        "type": 'assigned' | 'completed';
+    }
+    interface DeliveryPersonInfo {
+    }
+    interface EmployeeDashboardRoot {
+    }
+    interface EmployeeInfoCard {
+    }
+    interface EmployeeLeaveApplication {
+    }
+    interface EmployeeTaskList {
+    }
+    interface LoginPage {
+    }
+    interface ManagerAppRoot {
+    }
+    interface MyName {
+    }
+    interface OrderStatus {
+    }
+    interface PlaceOrderModal {
+        "product": Product;
+    }
+    interface ProfileCard {
+        "email": string;
+        "image": string;
+        "name": string;
+        "role": string;
+    }
+    interface ReceivingList {
+    }
+    interface RegisterForm {
+    }
+    interface SalaryPage {
         /**
-          * The last name
+          * @default false
          */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
+        "canEdit": boolean;
+    }
+    interface ShipmentList {
+    }
+    interface StockList {
+    }
+    interface SupplierDashboardRoot {
     }
 }
+export interface AppSidebarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLAppSidebarElement;
+}
+export interface CreateUserFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCreateUserFormElement;
+}
+export interface CreateUserFormEmpCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLCreateUserFormEmpElement;
+}
+export interface PlaceOrderModalCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLPlaceOrderModalElement;
+}
+export interface ProfileCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLProfileCardElement;
+}
+export interface RegisterFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLRegisterFormElement;
+}
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLAdminDashboardElement extends Components.AdminDashboard, HTMLStencilElement {
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    var HTMLAdminDashboardElement: {
+        prototype: HTMLAdminDashboardElement;
+        new (): HTMLAdminDashboardElement;
+    };
+    interface HTMLAppFooterElement extends Components.AppFooter, HTMLStencilElement {
+    }
+    var HTMLAppFooterElement: {
+        prototype: HTMLAppFooterElement;
+        new (): HTMLAppFooterElement;
+    };
+    interface HTMLAppHeaderElement extends Components.AppHeader, HTMLStencilElement {
+    }
+    var HTMLAppHeaderElement: {
+        prototype: HTMLAppHeaderElement;
+        new (): HTMLAppHeaderElement;
+    };
+    interface HTMLAppRootElement extends Components.AppRoot, HTMLStencilElement {
+    }
+    var HTMLAppRootElement: {
+        prototype: HTMLAppRootElement;
+        new (): HTMLAppRootElement;
+    };
+    interface HTMLAppSidebarElementEventMap {
+        "pageSelected": string;
+    }
+    interface HTMLAppSidebarElement extends Components.AppSidebar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAppSidebarElementEventMap>(type: K, listener: (this: HTMLAppSidebarElement, ev: AppSidebarCustomEvent<HTMLAppSidebarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAppSidebarElementEventMap>(type: K, listener: (this: HTMLAppSidebarElement, ev: AppSidebarCustomEvent<HTMLAppSidebarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLAppSidebarElement: {
+        prototype: HTMLAppSidebarElement;
+        new (): HTMLAppSidebarElement;
+    };
+    interface HTMLCreateUserFormElementEventMap {
+        "userCreated": void;
+    }
+    interface HTMLCreateUserFormElement extends Components.CreateUserForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCreateUserFormElementEventMap>(type: K, listener: (this: HTMLCreateUserFormElement, ev: CreateUserFormCustomEvent<HTMLCreateUserFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCreateUserFormElementEventMap>(type: K, listener: (this: HTMLCreateUserFormElement, ev: CreateUserFormCustomEvent<HTMLCreateUserFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCreateUserFormElement: {
+        prototype: HTMLCreateUserFormElement;
+        new (): HTMLCreateUserFormElement;
+    };
+    interface HTMLCreateUserFormEmpElementEventMap {
+        "userCreated": void;
+    }
+    interface HTMLCreateUserFormEmpElement extends Components.CreateUserFormEmp, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLCreateUserFormEmpElementEventMap>(type: K, listener: (this: HTMLCreateUserFormEmpElement, ev: CreateUserFormEmpCustomEvent<HTMLCreateUserFormEmpElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLCreateUserFormEmpElementEventMap>(type: K, listener: (this: HTMLCreateUserFormEmpElement, ev: CreateUserFormEmpCustomEvent<HTMLCreateUserFormEmpElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLCreateUserFormEmpElement: {
+        prototype: HTMLCreateUserFormEmpElement;
+        new (): HTMLCreateUserFormEmpElement;
+    };
+    interface HTMLCustomerAuthElement extends Components.CustomerAuth, HTMLStencilElement {
+    }
+    var HTMLCustomerAuthElement: {
+        prototype: HTMLCustomerAuthElement;
+        new (): HTMLCustomerAuthElement;
+    };
+    interface HTMLCustomerDashboardElement extends Components.CustomerDashboard, HTMLStencilElement {
+    }
+    var HTMLCustomerDashboardElement: {
+        prototype: HTMLCustomerDashboardElement;
+        new (): HTMLCustomerDashboardElement;
+    };
+    interface HTMLDeliveryListElement extends Components.DeliveryList, HTMLStencilElement {
+    }
+    var HTMLDeliveryListElement: {
+        prototype: HTMLDeliveryListElement;
+        new (): HTMLDeliveryListElement;
+    };
+    interface HTMLDeliveryManagementElement extends Components.DeliveryManagement, HTMLStencilElement {
+    }
+    var HTMLDeliveryManagementElement: {
+        prototype: HTMLDeliveryManagementElement;
+        new (): HTMLDeliveryManagementElement;
+    };
+    interface HTMLDeliveryOrdersElement extends Components.DeliveryOrders, HTMLStencilElement {
+    }
+    var HTMLDeliveryOrdersElement: {
+        prototype: HTMLDeliveryOrdersElement;
+        new (): HTMLDeliveryOrdersElement;
+    };
+    interface HTMLDeliveryPersonInfoElement extends Components.DeliveryPersonInfo, HTMLStencilElement {
+    }
+    var HTMLDeliveryPersonInfoElement: {
+        prototype: HTMLDeliveryPersonInfoElement;
+        new (): HTMLDeliveryPersonInfoElement;
+    };
+    interface HTMLEmployeeDashboardRootElement extends Components.EmployeeDashboardRoot, HTMLStencilElement {
+    }
+    var HTMLEmployeeDashboardRootElement: {
+        prototype: HTMLEmployeeDashboardRootElement;
+        new (): HTMLEmployeeDashboardRootElement;
+    };
+    interface HTMLEmployeeInfoCardElement extends Components.EmployeeInfoCard, HTMLStencilElement {
+    }
+    var HTMLEmployeeInfoCardElement: {
+        prototype: HTMLEmployeeInfoCardElement;
+        new (): HTMLEmployeeInfoCardElement;
+    };
+    interface HTMLEmployeeLeaveApplicationElement extends Components.EmployeeLeaveApplication, HTMLStencilElement {
+    }
+    var HTMLEmployeeLeaveApplicationElement: {
+        prototype: HTMLEmployeeLeaveApplicationElement;
+        new (): HTMLEmployeeLeaveApplicationElement;
+    };
+    interface HTMLEmployeeTaskListElement extends Components.EmployeeTaskList, HTMLStencilElement {
+    }
+    var HTMLEmployeeTaskListElement: {
+        prototype: HTMLEmployeeTaskListElement;
+        new (): HTMLEmployeeTaskListElement;
+    };
+    interface HTMLLoginPageElement extends Components.LoginPage, HTMLStencilElement {
+    }
+    var HTMLLoginPageElement: {
+        prototype: HTMLLoginPageElement;
+        new (): HTMLLoginPageElement;
+    };
+    interface HTMLManagerAppRootElement extends Components.ManagerAppRoot, HTMLStencilElement {
+    }
+    var HTMLManagerAppRootElement: {
+        prototype: HTMLManagerAppRootElement;
+        new (): HTMLManagerAppRootElement;
+    };
+    interface HTMLMyNameElement extends Components.MyName, HTMLStencilElement {
+    }
+    var HTMLMyNameElement: {
+        prototype: HTMLMyNameElement;
+        new (): HTMLMyNameElement;
+    };
+    interface HTMLOrderStatusElement extends Components.OrderStatus, HTMLStencilElement {
+    }
+    var HTMLOrderStatusElement: {
+        prototype: HTMLOrderStatusElement;
+        new (): HTMLOrderStatusElement;
+    };
+    interface HTMLPlaceOrderModalElementEventMap {
+        "close": void;
+    }
+    interface HTMLPlaceOrderModalElement extends Components.PlaceOrderModal, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLPlaceOrderModalElementEventMap>(type: K, listener: (this: HTMLPlaceOrderModalElement, ev: PlaceOrderModalCustomEvent<HTMLPlaceOrderModalElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLPlaceOrderModalElementEventMap>(type: K, listener: (this: HTMLPlaceOrderModalElement, ev: PlaceOrderModalCustomEvent<HTMLPlaceOrderModalElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLPlaceOrderModalElement: {
+        prototype: HTMLPlaceOrderModalElement;
+        new (): HTMLPlaceOrderModalElement;
+    };
+    interface HTMLProfileCardElementEventMap {
+        "updateUser": void;
+        "deleteUser": void;
+    }
+    interface HTMLProfileCardElement extends Components.ProfileCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLProfileCardElementEventMap>(type: K, listener: (this: HTMLProfileCardElement, ev: ProfileCardCustomEvent<HTMLProfileCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLProfileCardElementEventMap>(type: K, listener: (this: HTMLProfileCardElement, ev: ProfileCardCustomEvent<HTMLProfileCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLProfileCardElement: {
+        prototype: HTMLProfileCardElement;
+        new (): HTMLProfileCardElement;
+    };
+    interface HTMLReceivingListElement extends Components.ReceivingList, HTMLStencilElement {
+    }
+    var HTMLReceivingListElement: {
+        prototype: HTMLReceivingListElement;
+        new (): HTMLReceivingListElement;
+    };
+    interface HTMLRegisterFormElementEventMap {
+        "registerSuccess": { username: string };
+    }
+    interface HTMLRegisterFormElement extends Components.RegisterForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLRegisterFormElementEventMap>(type: K, listener: (this: HTMLRegisterFormElement, ev: RegisterFormCustomEvent<HTMLRegisterFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLRegisterFormElementEventMap>(type: K, listener: (this: HTMLRegisterFormElement, ev: RegisterFormCustomEvent<HTMLRegisterFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLRegisterFormElement: {
+        prototype: HTMLRegisterFormElement;
+        new (): HTMLRegisterFormElement;
+    };
+    interface HTMLSalaryPageElement extends Components.SalaryPage, HTMLStencilElement {
+    }
+    var HTMLSalaryPageElement: {
+        prototype: HTMLSalaryPageElement;
+        new (): HTMLSalaryPageElement;
+    };
+    interface HTMLShipmentListElement extends Components.ShipmentList, HTMLStencilElement {
+    }
+    var HTMLShipmentListElement: {
+        prototype: HTMLShipmentListElement;
+        new (): HTMLShipmentListElement;
+    };
+    interface HTMLStockListElement extends Components.StockList, HTMLStencilElement {
+    }
+    var HTMLStockListElement: {
+        prototype: HTMLStockListElement;
+        new (): HTMLStockListElement;
+    };
+    interface HTMLSupplierDashboardRootElement extends Components.SupplierDashboardRoot, HTMLStencilElement {
+    }
+    var HTMLSupplierDashboardRootElement: {
+        prototype: HTMLSupplierDashboardRootElement;
+        new (): HTMLSupplierDashboardRootElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "admin-dashboard": HTMLAdminDashboardElement;
+        "app-footer": HTMLAppFooterElement;
+        "app-header": HTMLAppHeaderElement;
+        "app-root": HTMLAppRootElement;
+        "app-sidebar": HTMLAppSidebarElement;
+        "create-user-form": HTMLCreateUserFormElement;
+        "create-user-form-emp": HTMLCreateUserFormEmpElement;
+        "customer-auth": HTMLCustomerAuthElement;
+        "customer-dashboard": HTMLCustomerDashboardElement;
+        "delivery-list": HTMLDeliveryListElement;
+        "delivery-management": HTMLDeliveryManagementElement;
+        "delivery-orders": HTMLDeliveryOrdersElement;
+        "delivery-person-info": HTMLDeliveryPersonInfoElement;
+        "employee-dashboard-root": HTMLEmployeeDashboardRootElement;
+        "employee-info-card": HTMLEmployeeInfoCardElement;
+        "employee-leave-application": HTMLEmployeeLeaveApplicationElement;
+        "employee-task-list": HTMLEmployeeTaskListElement;
+        "login-page": HTMLLoginPageElement;
+        "manager-app-root": HTMLManagerAppRootElement;
+        "my-name": HTMLMyNameElement;
+        "order-status": HTMLOrderStatusElement;
+        "place-order-modal": HTMLPlaceOrderModalElement;
+        "profile-card": HTMLProfileCardElement;
+        "receiving-list": HTMLReceivingListElement;
+        "register-form": HTMLRegisterFormElement;
+        "salary-page": HTMLSalaryPageElement;
+        "shipment-list": HTMLShipmentListElement;
+        "stock-list": HTMLStockListElement;
+        "supplier-dashboard-root": HTMLSupplierDashboardRootElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
+    interface AdminDashboard {
+    }
+    interface AppFooter {
+    }
+    interface AppHeader {
+    }
+    interface AppRoot {
+    }
+    interface AppSidebar {
+        "onPageSelected"?: (event: AppSidebarCustomEvent<string>) => void;
+    }
+    interface CreateUserForm {
+        "onUserCreated"?: (event: CreateUserFormCustomEvent<void>) => void;
         /**
-          * The first name
+          * @default 'MANAGER'
          */
-        "first"?: string;
+        "role"?: string;
+        "user"?: User;
+    }
+    interface CreateUserFormEmp {
+        "onUserCreated"?: (event: CreateUserFormEmpCustomEvent<void>) => void;
+        "user"?: User1;
+    }
+    interface CustomerAuth {
+    }
+    interface CustomerDashboard {
+    }
+    interface DeliveryList {
+    }
+    interface DeliveryManagement {
+    }
+    interface DeliveryOrders {
+        "type"?: 'assigned' | 'completed';
+    }
+    interface DeliveryPersonInfo {
+    }
+    interface EmployeeDashboardRoot {
+    }
+    interface EmployeeInfoCard {
+    }
+    interface EmployeeLeaveApplication {
+    }
+    interface EmployeeTaskList {
+    }
+    interface LoginPage {
+    }
+    interface ManagerAppRoot {
+    }
+    interface MyName {
+    }
+    interface OrderStatus {
+    }
+    interface PlaceOrderModal {
+        "onClose"?: (event: PlaceOrderModalCustomEvent<void>) => void;
+        "product"?: Product;
+    }
+    interface ProfileCard {
+        "email"?: string;
+        "image"?: string;
+        "name"?: string;
+        "onDeleteUser"?: (event: ProfileCardCustomEvent<void>) => void;
+        "onUpdateUser"?: (event: ProfileCardCustomEvent<void>) => void;
+        "role"?: string;
+    }
+    interface ReceivingList {
+    }
+    interface RegisterForm {
+        "onRegisterSuccess"?: (event: RegisterFormCustomEvent<{ username: string }>) => void;
+    }
+    interface SalaryPage {
         /**
-          * The last name
+          * @default false
          */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
+        "canEdit"?: boolean;
+    }
+    interface ShipmentList {
+    }
+    interface StockList {
+    }
+    interface SupplierDashboardRoot {
     }
     interface IntrinsicElements {
-        "my-component": MyComponent;
+        "admin-dashboard": AdminDashboard;
+        "app-footer": AppFooter;
+        "app-header": AppHeader;
+        "app-root": AppRoot;
+        "app-sidebar": AppSidebar;
+        "create-user-form": CreateUserForm;
+        "create-user-form-emp": CreateUserFormEmp;
+        "customer-auth": CustomerAuth;
+        "customer-dashboard": CustomerDashboard;
+        "delivery-list": DeliveryList;
+        "delivery-management": DeliveryManagement;
+        "delivery-orders": DeliveryOrders;
+        "delivery-person-info": DeliveryPersonInfo;
+        "employee-dashboard-root": EmployeeDashboardRoot;
+        "employee-info-card": EmployeeInfoCard;
+        "employee-leave-application": EmployeeLeaveApplication;
+        "employee-task-list": EmployeeTaskList;
+        "login-page": LoginPage;
+        "manager-app-root": ManagerAppRoot;
+        "my-name": MyName;
+        "order-status": OrderStatus;
+        "place-order-modal": PlaceOrderModal;
+        "profile-card": ProfileCard;
+        "receiving-list": ReceivingList;
+        "register-form": RegisterForm;
+        "salary-page": SalaryPage;
+        "shipment-list": ShipmentList;
+        "stock-list": StockList;
+        "supplier-dashboard-root": SupplierDashboardRoot;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "admin-dashboard": LocalJSX.AdminDashboard & JSXBase.HTMLAttributes<HTMLAdminDashboardElement>;
+            "app-footer": LocalJSX.AppFooter & JSXBase.HTMLAttributes<HTMLAppFooterElement>;
+            "app-header": LocalJSX.AppHeader & JSXBase.HTMLAttributes<HTMLAppHeaderElement>;
+            "app-root": LocalJSX.AppRoot & JSXBase.HTMLAttributes<HTMLAppRootElement>;
+            "app-sidebar": LocalJSX.AppSidebar & JSXBase.HTMLAttributes<HTMLAppSidebarElement>;
+            "create-user-form": LocalJSX.CreateUserForm & JSXBase.HTMLAttributes<HTMLCreateUserFormElement>;
+            "create-user-form-emp": LocalJSX.CreateUserFormEmp & JSXBase.HTMLAttributes<HTMLCreateUserFormEmpElement>;
+            "customer-auth": LocalJSX.CustomerAuth & JSXBase.HTMLAttributes<HTMLCustomerAuthElement>;
+            "customer-dashboard": LocalJSX.CustomerDashboard & JSXBase.HTMLAttributes<HTMLCustomerDashboardElement>;
+            "delivery-list": LocalJSX.DeliveryList & JSXBase.HTMLAttributes<HTMLDeliveryListElement>;
+            "delivery-management": LocalJSX.DeliveryManagement & JSXBase.HTMLAttributes<HTMLDeliveryManagementElement>;
+            "delivery-orders": LocalJSX.DeliveryOrders & JSXBase.HTMLAttributes<HTMLDeliveryOrdersElement>;
+            "delivery-person-info": LocalJSX.DeliveryPersonInfo & JSXBase.HTMLAttributes<HTMLDeliveryPersonInfoElement>;
+            "employee-dashboard-root": LocalJSX.EmployeeDashboardRoot & JSXBase.HTMLAttributes<HTMLEmployeeDashboardRootElement>;
+            "employee-info-card": LocalJSX.EmployeeInfoCard & JSXBase.HTMLAttributes<HTMLEmployeeInfoCardElement>;
+            "employee-leave-application": LocalJSX.EmployeeLeaveApplication & JSXBase.HTMLAttributes<HTMLEmployeeLeaveApplicationElement>;
+            "employee-task-list": LocalJSX.EmployeeTaskList & JSXBase.HTMLAttributes<HTMLEmployeeTaskListElement>;
+            "login-page": LocalJSX.LoginPage & JSXBase.HTMLAttributes<HTMLLoginPageElement>;
+            "manager-app-root": LocalJSX.ManagerAppRoot & JSXBase.HTMLAttributes<HTMLManagerAppRootElement>;
+            "my-name": LocalJSX.MyName & JSXBase.HTMLAttributes<HTMLMyNameElement>;
+            "order-status": LocalJSX.OrderStatus & JSXBase.HTMLAttributes<HTMLOrderStatusElement>;
+            "place-order-modal": LocalJSX.PlaceOrderModal & JSXBase.HTMLAttributes<HTMLPlaceOrderModalElement>;
+            "profile-card": LocalJSX.ProfileCard & JSXBase.HTMLAttributes<HTMLProfileCardElement>;
+            "receiving-list": LocalJSX.ReceivingList & JSXBase.HTMLAttributes<HTMLReceivingListElement>;
+            "register-form": LocalJSX.RegisterForm & JSXBase.HTMLAttributes<HTMLRegisterFormElement>;
+            "salary-page": LocalJSX.SalaryPage & JSXBase.HTMLAttributes<HTMLSalaryPageElement>;
+            "shipment-list": LocalJSX.ShipmentList & JSXBase.HTMLAttributes<HTMLShipmentListElement>;
+            "stock-list": LocalJSX.StockList & JSXBase.HTMLAttributes<HTMLStockListElement>;
+            "supplier-dashboard-root": LocalJSX.SupplierDashboardRoot & JSXBase.HTMLAttributes<HTMLSupplierDashboardRootElement>;
         }
     }
 }
